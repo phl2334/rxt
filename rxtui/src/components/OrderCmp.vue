@@ -1,0 +1,60 @@
+<template>
+  <div id = "ordercmp">
+       <!-- 商品的图片 -->
+       <div class = "left">
+            <img :src="order.picture" alt="">
+       </div>
+       <!-- 商品的描述 -->
+       <div class = "right">
+            <span><span class = "one">[{{ order.type == "goods"?'供':'需' }}]</span>{{ order.content }}</span>
+            <span class = "two">￥{{ order.price }}</span>
+            <span class = "three">{{ order.ownName }} | {{ order.createTime }}</span>
+       </div>
+  </div>
+</template>
+
+<script setup>
+   //定义属性order来接收商品对象
+   let props = defineProps(["order"])
+</script>
+
+<style lang="scss" scoped>
+#ordercmp{
+    width: 95%;
+    height: 150px;
+    display: flex;
+    align-items: center;
+
+    .left {
+      width: 150px;
+      height: 100%;
+      border-radius: 10px;
+      margin-right: 10px;
+
+      img {
+         width: 150px;
+         height: 100%;
+         border-radius: 10px;
+      }
+    }
+
+    .right{
+      width: 70%;
+      height: 92%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: start;
+      font-size: 18px;
+      font-weight: 400;
+
+      .one , .three{
+        font-size: 12px;
+      }
+      .two {
+        color : red ;
+      }
+    }
+
+}
+</style>
