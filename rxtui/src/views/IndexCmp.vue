@@ -21,8 +21,10 @@
                 <div else>
                      <li v-for = "p in list" :key = "p.orderId">
                         <OrderCmp :order = "p"></OrderCmp>
+                       <hr>
                     </li>
                 </div>
+
             </div>
         </div>
        
@@ -36,7 +38,13 @@
                 近期热门信息
             </div>
             <div class = "list">
-
+              <p>1、福建闽南泉州官桥正宗农家手工自制地瓜粉红薯淀粉番薯粉无添加剂</p>
+              <p>2、新疆小红杏吊干杏新鲜杏子农产品应季1斤装水果特甜小白杏净重4斤</p>
+              <p>3、云南特产冬季水果大香蕉新鲜当季10斤农产品直销土特产农家孕妇水</p>
+              <p>4、山东大葱新鲜5斤时令蔬菜东北香葱包邮蘸酱铁杆章丘10号助农产品</p>
+              <p>5、高端消费人群厨房食材 大别山野生羊肚菌干货煲汤菌菇类特产50克</p>
+              <p>6、东北鸡心果5斤锦绣海棠果特产玫瑰小苹果花红沙果孕妇新鲜水果。原产地直发，酸甜可口</p>
+              <p>7、白溪豆腐干香干湖南新化特产农家石磨手工风味柴火烟熏非武冈豆干</p>
             </div>
         </div>
     </div>
@@ -98,23 +106,27 @@ let search = async (content) =>{
 <style lang="scss" scoped>
 #indexcmp{
     width: 100%;
-    height: 650px;
     display: flex;
     justify-content: space-between;
     padding-left: 70px;
     padding-right: 30px;
+    padding-top: 20px;
+    padding-bottom: 50px;
     box-sizing: border-box;
+    background-color: #F9F9F9;
 
     .left {
         width: 74%;
         height: 100%;
         display: flex;
         flex-direction: column;
-        background-color: pink;
         align-items: start;
         padding-top: 10px;
         padding-left: 20px;
         box-sizing: border-box;
+        border: white solid 1px;
+        background-color: white;
+        border-radius: 10px;
 
         .searchinput{
             display: flex;
@@ -157,8 +169,9 @@ let search = async (content) =>{
     .right {
         width: 24%;
         height: 100%;
-        border: 2px solid blue  ;
-        background-color: pink;
+      background-color: white;
+      border-radius: 10px;
+
 
        .btn {
           width: 100%;
@@ -185,5 +198,17 @@ let search = async (content) =>{
             font-weight: 500;
        }
     }
+  .list {
+    max-width: 500px;
+    font-size: 14px;
+    color: #333333;
+    line-height: 1.8;
+    padding: 10px;
+  }
+  .list p {
+    margin: 0 0 12px 0;
+    text-align: justify;
+    word-wrap: break-word;
+  }
 }
 </style>
