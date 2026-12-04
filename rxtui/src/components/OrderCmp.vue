@@ -1,4 +1,5 @@
 <template>
+  <el-card shadow="hover" class="product-card" @click="goDetail">
   <div id = "ordercmp">
        <!-- 商品的图片 -->
        <div class = "left">
@@ -11,11 +12,18 @@
             <span class = "three">{{ order.ownName }} | {{ order.createTime }}</span>
        </div>
   </div>
+    </el-card>
 </template>
 
 <script setup>
+   import { useRouter } from "vue-router";
    //定义属性order来接收商品对象
    let props = defineProps(["order"])
+
+   const router = useRouter();
+   const goDetail = () => {
+     router.push(`/index/detail/${props.order.orderId}`);
+   };
 </script>
 
 <style lang="scss" scoped>

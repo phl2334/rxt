@@ -21,7 +21,6 @@
                 <div else>
                      <li v-for = "p in list" :key = "p.orderId">
                         <OrderCmp :order = "p"></OrderCmp>
-                       <hr>
                     </li>
                 </div>
 
