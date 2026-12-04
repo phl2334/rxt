@@ -21,6 +21,11 @@ const routes = [
             path: 'detail/:orderId',
             component: () => import('../views/Detail.vue')
         },
+        {
+            path: 'cart',
+            component: () => import('../views/Cart.vue')
+        },
+
 
 
     ]

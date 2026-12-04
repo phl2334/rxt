@@ -67,6 +67,8 @@
       router.push("/index/indexcmp")
     else if (key == "2")
        router.push("/index/ps")
+    else if (key == "6")
+      router.push("/index/cart")
   }
 
   //点击登录或者注册按钮去登录页面或者注册页面

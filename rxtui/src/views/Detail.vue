@@ -20,6 +20,7 @@
 </template>
 
 <script setup>
+import cartservice from '@/services/cart'
 import { ref, onMounted } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { ElMessage } from "element-plus";
@@ -37,7 +38,22 @@ onMounted(async () => {
 });
 
 // 加入购物车（后续接购物车接口）
-const addCart = () => ElMessage.success("已加入购物车");
+
+
+const addCart = async () => {
+  const u = JSON.parse(localStorage.getItem('loginuser') || '{}')
+  if (!u.userName) {
+    ElMessage.warning('请先登录后再加入购物车')
+    return
+  }
+  await cartservice.add({
+    orderId: detail.value.orderId,
+    count: 1,
+    ownName: u.userName
+  })
+  ElMessage.success('已加入购物车')
+}
+
 
 // 图片地址兼容：imgs/xxx.png → /imgs/xxx.png；外链和绝对路径原样保留
 const imgUrl = (p) => {
