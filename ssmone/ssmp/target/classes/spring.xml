@@ -33,6 +33,12 @@
         <!-- 重点！加载你的mybatis-config.xml -->
         <property name="configLocation" value="classpath:mybatis-config.xml"/>
         <property name="globalConfig" ref="globalConfig"/>
+        <!-- 重点！把下面定义的分页插件挂上来，否则 page() 不会加分页 SQL，total 永远是 0 -->
+        <property name="plugins">
+            <list>
+                <ref bean="mybatisPlusInterceptor"/>
+            </list>
+        </property>
     </bean>
 
     <!-- MP 全局配置 -->

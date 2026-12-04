@@ -56,9 +56,11 @@
   //定义一个变量控制设置菜单是否显示
   let flag = ref(false)
 
-  //在钩子函数中再次跳转到首页组件中
+  // 只有在"路径就是 /index"时才补跳到首页组件；
+  // 否则刷新 /index/expert 这类子页面时会被强行弹回首页
   onMounted(() =>{
-     router.push("/index/indexcmp")
+     if (router.currentRoute.value.path === '/index')
+        router.push("/index/indexcmp")
   })
 
   const handleSelect = (key, keyPath) => {
@@ -67,6 +69,8 @@
       router.push("/index/indexcmp")
     else if (key == "2")
        router.push("/index/ps")
+    else if (key == "5")
+       router.push("/index/expert")
   }
 
   //点击登录或者注册按钮去登录页面或者注册页面
