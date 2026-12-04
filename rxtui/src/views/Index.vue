@@ -67,6 +67,8 @@
       router.push("/index/indexcmp")
     else if (key == "2")
        router.push("/index/ps")
+    else if (key == "3")
+       router.push("/index/needs")
     else if (key == "6")
       router.push("/index/cart")
   }

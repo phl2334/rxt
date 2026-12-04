@@ -18,6 +18,10 @@ const routes = [
           component: () => import( '../views/Products.vue')
         },
         {
+          path: 'needs',
+          component: () => import('../views/Needs.vue')
+        },
+        {
             path: 'detail/:orderId',
             component: () => import('../views/Detail.vue')
         },

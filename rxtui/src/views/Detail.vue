@@ -1,5 +1,31 @@
 <template>
-  <div class="detail" v-if="detail">
+  <!-- 求购详情：居中布局 -->
+  <div class="need-detail" v-if="detail && detail.type === 'needs'">
+    <h2 class="n-title">{{ detail.title }}</h2>
+
+    <div class="n-meta">
+      <span>发布时间：{{ formatDate(detail.createTime) }}</span>
+      <span>最近修改时间：{{ formatDate(detail.updateTime) }}</span>
+      <el-popover trigger="hover" placement="bottom" :width="220">
+        <div class="buyer-pop">
+          <div>买家姓名：{{ detail.ownName }}</div>
+          <div>买家地址：{{ detail.address }}</div>
+          <div>更新时间：{{ formatDate(detail.updateTime) }}</div>
+        </div>
+        <template #reference>
+          <span class="buyer-link">
+            <el-icon><CircleExclamation /></el-icon>买家信息
+          </span>
+        </template>
+      </el-popover>
+    </div>
+
+    <el-image :src="imgUrl(detail.picture)" fit="cover" class="n-img" />
+    <p class="n-desc">{{ detail.content }}</p>
+  </div>
+
+  <!-- 商品详情：左右两栏 -->
+  <div class="detail" v-else-if="detail">
     <div class="left">
       <el-image :src="imgUrl(detail.picture)" fit="cover" class="main-img" />
     </div>
@@ -16,6 +42,7 @@
       </div>
     </div>
   </div>
+
   <el-empty v-else description="商品不存在或已下架" />
 </template>
 
@@ -24,6 +51,7 @@ import cartservice from '@/services/cart'
 import { ref, onMounted } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { ElMessage } from "element-plus";
+import { CircleExclamation } from "@element-plus/icons-vue";
 import orderservice from "@/services/order";
 
 const route = useRoute();
@@ -32,14 +60,11 @@ const detail = ref(null);
 
 onMounted(async () => {
   const orderId = route.params.orderId;
-
   const res = await orderservice.getById(orderId);
   detail.value = res.data.obj;
 });
 
-// 加入购物车（后续接购物车接口）
-
-
+// 加入购物车
 const addCart = async () => {
   const u = JSON.parse(localStorage.getItem('loginuser') || '{}')
   if (!u.userName) {
@@ -54,16 +79,75 @@ const addCart = async () => {
   ElMessage.success('已加入购物车')
 }
 
-
 // 图片地址兼容：imgs/xxx.png → /imgs/xxx.png；外链和绝对路径原样保留
 const imgUrl = (p) => {
   if (!p) return "";
   if (/^https?:\/\//.test(p)) return p;
   return p.startsWith("/") ? p : "/" + p;
 };
+
+// 日期只取年月日
+const formatDate = (t) => (t ? String(t).slice(0, 10) : "");
 </script>
 
 <style lang="scss" scoped>
+/* 求购详情 */
+.need-detail {
+  margin: 20px 200px;
+  background: #fff;
+  border-radius: 10px;
+  padding: 40px 60px;
+  text-align: center;
+
+  .n-title {
+    font-size: 26px;
+    margin-bottom: 20px;
+  }
+
+  .n-meta {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    color: #999;
+    font-size: 13px;
+    margin-bottom: 30px;
+    position: relative;
+
+    .buyer-link {
+      color: red;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      position: absolute;
+      right: 0;
+
+      .el-icon {
+        color: red;
+        font-weight: 700;
+      }
+    }
+  }
+
+  .n-img {
+    width: 320px;
+    aspect-ratio: 1 / 1;
+    border-radius: 8px;
+    margin: 0 auto 24px;
+  }
+
+  .n-desc {
+    color: #666;
+  }
+
+  .buyer-pop div {
+    margin: 6px 0;
+    font-size: 14px;
+  }
+}
+
+/* 商品详情 */
 .detail {
   display: flex;
   gap: 30px;
