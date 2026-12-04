@@ -18,22 +18,30 @@ const routes = [
           component: () => import( '../views/Products.vue')
         },
         {
-          // 专家指导（首页那排菜单第 5 项跳的就是这里）
+          path: 'needs',
+          component: () => import('../views/Needs.vue')
+        },
+        {
+            path: 'detail/:orderId',
+            component: () => import('../views/Detail.vue')
+        },
+        {
+            path: 'cart',
+            component: () => import('../views/Cart.vue')
+        },
+        {
           path: 'expert',
           component: () => import( '../views/ExpertGuide.vue')
         },
         {
-          // 专家一览（专家指导页右上角"更多专家>>"）
           path: 'expert/list',
           component: () => import( '../views/ExpertList.vue')
         },
         {
-          // 去提问（带 expertId / expertName 查询参数）
           path: 'expert/question',
           component: () => import( '../views/ExpertQuestion.vue')
         },
         {
-          // 去预约（带 expertId / expertName 查询参数）
           path: 'expert/appointment',
           component: () => import( '../views/ExpertAppointment.vue')
         },

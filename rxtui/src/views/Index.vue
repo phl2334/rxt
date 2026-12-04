@@ -69,8 +69,12 @@
       router.push("/index/indexcmp")
     else if (key == "2")
        router.push("/index/ps")
-    else if (key == "5")
-       router.push("/index/expert")
+else if (key == "3")
+         router.push("/index/needs")
+      else if (key == "5")
+         router.push("/index/expert")
+      else if (key == "6")
+        router.push("/index/cart")
   }
 
   //点击登录或者注册按钮去登录页面或者注册页面
