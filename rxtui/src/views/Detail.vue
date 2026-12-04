@@ -1,7 +1,7 @@
 <template>
   <div class="detail" v-if="detail">
     <div class="left">
-      <el-image :src="detail.picture" fit="cover" class="main-img" />
+      <el-image :src="imgUrl(detail.picture)" fit="cover" class="main-img" />
     </div>
     <div class="right">
       <h2 class="title">{{ detail.content }}</h2>
@@ -38,6 +38,13 @@ onMounted(async () => {
 
 // 加入购物车（后续接购物车接口）
 const addCart = () => ElMessage.success("已加入购物车");
+
+// 图片地址兼容：imgs/xxx.png → /imgs/xxx.png；外链和绝对路径原样保留
+const imgUrl = (p) => {
+  if (!p) return "";
+  if (/^https?:\/\//.test(p)) return p;
+  return p.startsWith("/") ? p : "/" + p;
+};
 </script>
 
 <style lang="scss" scoped>

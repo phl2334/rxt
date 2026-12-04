@@ -1,7 +1,7 @@
 <template>
   <el-card shadow="hover" class="product-card" @click="goDetail">
     <div class="img-wrap">
-      <el-image :src="item.picture" fit="cover" class="card-img" />
+      <el-image :src="imgUrl(item.picture)" fit="cover" class="card-img" />
     </div>
 
     <div class="card-body">
@@ -20,6 +20,13 @@ const props = defineProps({
 });
 
 const router = useRouter();
+
+// 图片地址兼容：imgs/xxx.png → /imgs/xxx.png；外链和绝对路径原样保留
+const imgUrl = (p) => {
+  if (!p) return "";
+  if (/^https?:\/\//.test(p)) return p;
+  return p.startsWith("/") ? p : "/" + p;
+};
 
 const goDetail = () => {
   router.push(`/index/detail/${props.item.orderId}`);

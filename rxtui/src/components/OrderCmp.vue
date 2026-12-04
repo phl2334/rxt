@@ -3,7 +3,7 @@
   <div id = "ordercmp">
        <!-- 商品的图片 -->
        <div class = "left">
-            <img :src="order.picture" alt="">
+            <img :src="imgUrl(order.picture)" alt="">
        </div>
        <!-- 商品的描述 -->
        <div class = "right">
@@ -21,6 +21,13 @@
    let props = defineProps(["order"])
 
    const router = useRouter();
+
+   // 图片地址兼容：imgs/xxx.png → /imgs/xxx.png；外链和绝对路径原样保留
+   const imgUrl = (p) => {
+      if (!p) return "";
+      if (/^https?:\/\//.test(p)) return p;
+      return p.startsWith("/") ? p : "/" + p;
+   };
    const goDetail = () => {
      router.push(`/index/detail/${props.order.orderId}`);
    };
